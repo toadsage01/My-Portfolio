@@ -7,7 +7,7 @@ const SAMPLE_PROJECTS = [
     id: 1,
     title: "AI Chatbot Mascot",
     description: "An interactive AI mascot built with Three.js and OpenAI API. Features real-time voice processing and emotional state mapping based on user input context.",
-    images: ["/p1.jpg", "/p1b.jpg", "/p1c.jpg"], // Placeholders
+    images: ["/p1.jpg", "/p1b.jpg", "/p1c.jpg"],
     totalImages: 5
   },
   {
@@ -31,7 +31,6 @@ const SAMPLE_PROJECTS = [
     images: ["/p4.jpg", "/p4b.jpg", "/p4c.jpg"],
     totalImages: 6
   },
-  // Extra projects hidden initially
   {
     id: 5,
     title: "Hidden Project A",
@@ -57,10 +56,8 @@ export function Projects() {
     <section className="w-full bg-white text-black py-24 px-6 md:px-12 lg:px-24">
       <div className="max-w-7xl mx-auto">
         
-        {/* Section Title */}
         <h2 className="text-4xl md:text-5xl font-bold mb-16 tracking-tight">Selected Projects</h2>
 
-        {/* Projects Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-16">
           {visibleProjects.map((project) => (
             <ProjectCard 
@@ -73,7 +70,6 @@ export function Projects() {
           ))}
         </div>
 
-        {/* Explore More Button */}
         <div className="mt-20 flex justify-center">
             <button 
                 onClick={() => setShowAll(!showAll)}

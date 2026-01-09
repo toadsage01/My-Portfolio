@@ -1,17 +1,16 @@
 import clsx from "clsx";
 
-// 1. Define the Data Structure
 type SkillCategory = {
   title: string;
   skills: string[];
-  className?: string; // To allow some bento boxes to span wider
+  className?: string; 
 };
 
 const SKILL_DATA: SkillCategory[] = [
   {
     title: "AI / ML",
     skills: ["Tensorflow", "Langchain", "Numpy", "Pandas", "OpenCV", "Prompt Engineering"],
-    className: "md:col-span-2", // This box is wider
+    className: "md:col-span-2", 
   },
   {
     title: "Front-End",
@@ -32,7 +31,7 @@ const SKILL_DATA: SkillCategory[] = [
   {
     title: "Cloud & Deployment",
     skills: ["Docker", "Kubernetes", "AWS", "Vercel", "Render"],
-    className: "md:col-span-2", // Wider box
+    className: "md:col-span-2",
   },
   {
     title: "Core Concepts",
@@ -46,7 +45,7 @@ const SKILL_DATA: SkillCategory[] = [
   {
     title: "Soft Skills",
     skills: ["Communication", "Collaboration", "Management", "Problem Solving"],
-    className: "md:col-span-3", // Full width box
+    className: "md:col-span-3", 
   },
   {
     title: "Version Control",
@@ -54,7 +53,6 @@ const SKILL_DATA: SkillCategory[] = [
   },
 ];
 
-// 2. The Bento Card Component
 function BentoCard({ title, skills, className }: SkillCategory) {
   return (
     <div className={clsx(
@@ -65,7 +63,6 @@ function BentoCard({ title, skills, className }: SkillCategory) {
         {title}
       </h3>
       
-      {/* The Brick Layout: Flex wrap with gap handles the '1 sp 2 sp 3' flow naturally */}
       <div className="flex flex-wrap gap-3">
         {skills.map((skill, idx) => (
           <div 
@@ -80,7 +77,6 @@ function BentoCard({ title, skills, className }: SkillCategory) {
   );
 }
 
-// 3. The Main Section Export
 export function Skills() {
   return (
     <section className="w-full bg-[#121212] py-24 px-6 md:px-12 lg:px-24">
@@ -90,7 +86,6 @@ export function Skills() {
           Technical Arsenal
         </h2>
 
-        {/* The Grid */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6">
           {SKILL_DATA.map((category, index) => (
             <BentoCard 
