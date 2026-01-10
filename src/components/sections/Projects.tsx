@@ -1,34 +1,49 @@
 "use client";
+import Image from "next/image"
 import { useState } from "react";
 import { ProjectCard } from "../ui/ProjectCard";
 
 const SAMPLE_PROJECTS = [
   {
     id: 1,
-    title: "AI Chatbot Mascot",
-    description: "An interactive AI mascot built with Three.js and OpenAI API. Features real-time voice processing and emotional state mapping based on user input context.",
-    images: ["/p1.jpg", "/p1b.jpg", "/p1c.jpg"],
+    title: "AI Meeting Assistant",
+    description: "A commercial grade assistant made to summarize the conversation, assign the taks, and save log. One click and the everyone gets their copy.",
+    images: [
+        "/images/project1a.jpg",
+        "/images/project1b.jpg",
+        "/images/project1c.jpg"
+    ],
     totalImages: 5
   },
   {
     id: 2,
     title: "E-Commerce Recommendation",
     description: "A collaborative filtering engine utilizing Python and TensorFlow. Analyzes user behavior patterns to suggest products with 85% accuracy improvement.",
-    images: ["/p2.jpg", "/p2b.jpg", "/p2c.jpg"],
+    images: [
+        "/images/project2a.jpg",
+        "/images/project2b.jpg",
+        "/images/project2c.jpg"
+    ],
     totalImages: 3
   },
   {
     id: 3,
     title: "Portfolio V1",
     description: "The first iteration of my personal brand site. Built with plain HTML/CSS/JS, focusing on performance and raw DOM manipulation.",
-    images: ["/p3.jpg", "/p3b.jpg", "/p3c.jpg"],
+    images: ["/images/project3a.jpg", "/images/project3b.jpg", "/images/project3c.jpg"
+    ],
     totalImages: 4
   },
+  
   {
     id: 4,
     title: "Computer Vision Drone",
     description: "Raspberry Pi based drone controller using OpenCV for object tracking and autonomous path finding in cluttered environments.",
-    images: ["/p4.jpg", "/p4b.jpg", "/p4c.jpg"],
+    images: [
+        "/images/project1a.jpg",
+        "/images/project1b.jpg",
+        "/images/project1c.jpg"
+    ],
     totalImages: 6
   },
   {
@@ -53,7 +68,7 @@ export function Projects() {
   const visibleProjects = showAll ? SAMPLE_PROJECTS : SAMPLE_PROJECTS.slice(0, 4);
 
   return (
-    <section className="w-full bg-white text-black py-24 px-6 md:px-12 lg:px-24">
+    <section id="projects" className="w-full bg-white text-black py-24 px-6 md:px-12 lg:px-24">
       <div className="max-w-7xl mx-auto">
         
         <h2 className="text-4xl md:text-5xl font-bold mb-16 tracking-tight">Selected Projects</h2>

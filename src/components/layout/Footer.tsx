@@ -3,7 +3,7 @@ import { Github, Linkedin, Mail, Twitter } from "lucide-react";
 
 export function Footer() {
   return (
-    <footer className="w-full bg-[#0a0a0a] text-white py-20 px-6 md:px-12 lg:px-24 border-t border-white/5">
+    <footer data-theme="dark" className="w-full bg-[#0a0a0a] text-white py-20 px-6 md:px-12 lg:px-24 border-t border-white/5">
       <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-start md:items-end gap-12">
         
         <div className="flex flex-col gap-6">
@@ -15,7 +15,7 @@ export function Footer() {
             href="mailto:contact@manas.dev" 
             className="text-xl md:text-2xl font-light hover:underline underline-offset-8 decoration-gray-500"
           >
-            iammans17@gmail.com
+            iammanas17@gmail.com
           </a>
         </div>
 
