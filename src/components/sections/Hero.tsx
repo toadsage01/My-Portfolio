@@ -4,12 +4,11 @@ import { Header } from "../layout/Header";
 
 export default function Hero() {
   return (
-    <section id="hero" className="relative w-full h-screen bg-[#9ea2a3] overflow-hidden flex flex-col">
+    <section id="hero" className="relative w-full h-screen bg-[#aaa2a3] overflow-hidden flex flex-col">
       <Header />
 
       <div className="flex-1 w-full h-full flex flex-col md:flex-row max-w-7xl mx-auto px-6 relative">
         
-        {/* LEFT COLUMN: Text */}
         <div className="w-full md:w-1/2 h-full flex flex-col justify-center text-[#323232] z-10">
           
           <div className="flex flex-col">

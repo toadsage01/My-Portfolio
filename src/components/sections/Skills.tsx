@@ -2,110 +2,46 @@ import clsx from "clsx";
 import Image from "next/image";
 
 type SkillCategory = {
+  id: string;
   title: string;
-  type: "icons" | "text"; 
+  description?: string;
+  type: "icons" | "tags"; 
+  layoutType?: "default"; 
   skills: { name: string; url?: string }[];
   className?: string;
 };
 
 const SKILL_DATA: SkillCategory[] = [
   {
-    title: "AI / ML",
-    type: "icons",
-    className: "md:col-span-2",
-    skills: [
-      { name: "Tensorflow", url: "https://cdn.simpleicons.org/tensorflow/white" },
-      { name: "Langchain", url: "https://cdn.simpleicons.org/langchain/white" },
-      { name: "Numpy", url: "https://cdn.simpleicons.org/numpy/white" },
-      { name: "Pandas", url: "https://cdn.simpleicons.org/pandas/white" },
-      { name: "OpenCV", url: "https://cdn.simpleicons.org/opencv/white" },
-      { name: "Python", url: "https://cdn.simpleicons.org/python/white" },
-    ],
-  },
-  {
-    title: "Front-End",
+    id: "frontend",
+    title: "Front-End Development",
+    description: "Building engaging and user-friendly web interfaces using modern frameworks.",
     type: "icons",
     skills: [
-      { name: "HTML5", url: "https://cdn.simpleicons.org/html5/white" },
-      { name: "JavaScript", url: "https://cdn.simpleicons.org/javascript/white" },
-      { name: "TypeScript", url: "https://cdn.simpleicons.org/typescript/white" },
-      { name: "React", url: "https://cdn.simpleicons.org/react/white" },
-      { name: "Next.js", url: "https://cdn.simpleicons.org/nextdotjs/white" },
-      { name: "Tailwind", url: "https://cdn.simpleicons.org/tailwindcss/white" },
+      { name: "HTML5", url: "/icons/html5.svg" },
+      { name: "JavaScript", url: "/icons/javascript.svg" },
+      { name: "TypeScript", url: "/icons/typescript.svg" },
+      { name: "React", url: "/icons/react.svg" },
+      { name: "Next.js", url: "/icons/next.svg" },
+      { name: "Tailwind", url: "/icons/tailwind.svg" },
     ],
   },
   {
-    title: "Back-End",
+    id: "backend",
+    title: "Back-End Development",
+    description: "Developing robust server-side logic and APIs for scalable applications.",
     type: "icons",
     skills: [
-      { name: "Node.js", url: "https://cdn.simpleicons.org/nodedotjs/white" },
-      { name: "Express", url: "https://cdn.simpleicons.org/express/white" },
-      { name: "GraphQL", url: "https://cdn.simpleicons.org/graphql/white" },
+      { name: "Node.js", url: "/icons/node.svg" },
+      { name: "Express", url: "/icons/express.svg" },
+      { name: "GraphQL", url: "/icons/graphql.svg" },
     ],
   },
   {
-    title: "Database",
-    type: "icons",
-    skills: [
-      { name: "MySQL", url: "https://cdn.simpleicons.org/mysql/white" },
-      { name: "PostgreSQL", url: "https://cdn.simpleicons.org/postgresql/white" },
-      { name: "MongoDB", url: "https://cdn.simpleicons.org/mongodb/white" },
-    ],
-  },
-  {
-    title: "Languages",
-    type: "icons",
-    skills: [
-      { name: "C", url: "https://cdn.simpleicons.org/c/white" },
-      { name: "C++", url: "https://cdn.simpleicons.org/cplusplus/white" },
-      { name: "Java", url: "https://cdn.simpleicons.org/openjdk/white" },
-    ],
-  },
-  {
-    title: "Cloud & Deployment",
-    type: "icons",
-    className: "md:col-span-2",
-    skills: [
-      { name: "Docker", url: "https://cdn.simpleicons.org/docker/white" },
-      { name: "Kubernetes", url: "https://cdn.simpleicons.org/kubernetes/white" },
-      { name: "AWS", url: "https://cdn.simpleicons.org/amazonwebservices/white" },
-      { name: "Vercel", url: "https://cdn.simpleicons.org/vercel/white" },
-      { name: "Render", url: "https://cdn.simpleicons.org/render/white" },
-    ],
-  },
-  {
-    title: "Core Concepts",
-    type: "text", // TEXT ONLY
-    className: "md:col-span-2",
-    skills: [
-      { name: "Operating Systems" }, 
-      { name: "Computer Networks" }, 
-      { name: "OOP" }, 
-      { name: "DSA" }, 
-      { name: "System Design" },
-      { name: "Prompt Engineering" } // Moved here as it has no standard logo
-    ],
-  },
-  {
-    title: "Mobile",
-    type: "icons",
-    skills: [
-      { name: "React Native", url: "https://cdn.simpleicons.org/react/white" },
-      { name: "Expo", url: "https://cdn.simpleicons.org/expo/white" },
-    ],
-  },
-  {
-    title: "Version Control",
-    type: "icons",
-    skills: [
-      { name: "Git", url: "https://cdn.simpleicons.org/git/white" },
-      { name: "GitHub", url: "https://cdn.simpleicons.org/github/white" },
-    ],
-  },
-  {
-    title: "Soft Skills",
-    type: "text", // TEXT ONLY
-    className: "md:col-span-3",
+    id: "softskills",
+    title: "",
+    description: "Continuous learning and growth in professional environments.",
+    type: "tags",
     skills: [
       { name: "Communication" }, 
       { name: "Collaboration" }, 
@@ -113,75 +49,208 @@ const SKILL_DATA: SkillCategory[] = [
       { name: "Problem Solving" }
     ],
   },
+
+  {
+    id: "aiml",
+    title: "AI & Machine Learning",
+    description: "Developing intelligent agents and data pipelines using Python ecosystems.",
+    type: "icons",
+    skills: [
+      { name: "Tensorflow", url: "/icons/tensorflow.svg" },
+      { name: "LangChain", url: "/icons/langchain.svg" },
+      { name: "CrewAI", url: "/icons/crewai.svg" },
+      { name: "Pandas", url: "/icons/pandas.svg" },
+      { name: "Numpy", url: "/icons/numpy.svg" },
+      { name: "Scikit-Learn", url: "/icons/scikit-learn.svg" },
+    ],
+  },
+  {
+    id: "cloud",
+    title: "Cloud & Deployment",
+    description: "Deploying and managing applications using modern cloud platforms.",
+    type: "icons",
+    skills: [
+      { name: "Docker", url: "/icons/docker.svg" },
+      { name: "Kubernetes", url: "/icons/kubernetes.svg" },
+      { name: "AWS", url: "/icons/aws.svg" },
+      { name: "Vercel", url: "/icons/vercel.svg" }
+    ],
+  },
+  {
+    id: "core",
+    title: "",
+    description: "Strong foundation in CS principles and systems.",
+    type: "tags",
+    skills: [
+      { name: "OS" }, 
+      { name: "Networks" }, 
+      { name: "OOP" }, 
+      { name: "DSA" }, 
+      { name: "System Design" },
+    ],
+  },
+
+  {
+    id: "languages",
+    title: "Programming Languages",
+    description: "Applying languages to implement efficient algorithms.",
+    type: "icons",
+    skills: [
+        { name: "Python", url: "/icons/python.svg" },
+        { name: "C++", url: "/icons/cpp.svg" },
+        { name: "C", url: "/icons/cpp.svg" },
+        { name: "Java", url: "/icons/java.svg" },
+    ],
+  },
+  {
+    id: "database",
+    title: "Database Management",
+    description: "Designing secure and efficient data storage.",
+    type: "icons",
+    skills: [
+      { name: "MySQL", url: "/icons/mysql.svg" },
+      { name: "PostgreSQL", url: "/icons/postgresql.svg" },
+      { name: "MongoDB", url: "/icons/mongodb.svg" },
+    ],
+  },
+  {
+    id: "mobile",
+    title: "Mobile App Dev",
+    description: "Creating cross-platform mobile apps.",
+    type: "icons",
+    skills: [
+      { name: "React Native", url: "/icons/react.svg" },
+      { name: "Expo", url: "/icons/expo.svg" },
+    ],
+  },
+  {
+    id: "versioncontrol",
+    title: "",
+    description: "", 
+    type: "icons",
+    className: "w-fit", 
+    skills: [
+      { name: "Git", url: "/icons/git.svg" },
+      { name: "GitHub", url: "/icons/github.svg" },
+    ],
+  },
 ];
 
-function BentoCard({ title, type, skills, className }: SkillCategory) {
-  return (
-    <div className={clsx(
-      "bg-[#1e1e1e] rounded-2xl p-6 flex flex-col gap-6 border border-white/5 hover:border-white/10 transition-colors", 
-      className
-    )}>
-      <h3 className="text-white/40 text-sm font-bold uppercase tracking-widest">
-        {title}
-      </h3>
-      
-      <div className="flex flex-wrap gap-4">
-        {skills.map((skill, idx) => {
-          
-          if (type === "icons" && skill.url) {
-            return (
-              <div 
-                key={idx} 
-                className="group relative w-12 h-12 rounded-full bg-[#141414] border border-white/5 flex items-center justify-center hover:bg-[#252525] hover:border-white/20 transition-all cursor-help"
-                title={skill.name} // Tooltip
-              >
-                <div className="relative w-6 h-6">
+
+function DynamicIconLayout({ skills }: { skills: { name: string; url?: string }[] }) {
+    const count = skills.length;
+
+    const renderIcon = (skill: { name: string; url?: string }, idx: number) => (
+        <div 
+            key={idx}
+            className="relative w-10 h-10 md:w-12 md:h-12 rounded-full bg-[#1A1A1A] flex items-center justify-center border border-white/5 hover:bg-[#252525] transition-colors shadow-sm group/icon shrink-0"
+            title={skill.name}
+        >
+             <div className="relative w-5 h-5 md:w-6 md:h-6">
+                {skill.url && (
                     <Image 
                         src={skill.url} 
                         alt={skill.name} 
                         fill 
-                        className="object-contain opacity-70 group-hover:opacity-100 transition-opacity"
+                        className="object-contain opacity-90 group-hover/icon:opacity-100 transition-opacity"
                     />
-                </div>
-              </div>
-            );
-          }
-
-          return (
-            <div 
-              key={idx}
-              className="px-4 py-2 rounded-full bg-[#141414] text-gray-300 text-sm font-medium border border-white/5 hover:text-white hover:border-white/20 transition-colors cursor-default"
-            >
-              {skill.name}
+                )}
             </div>
-          );
+        </div>
+    );
 
-        })}
+    if (count === 4) {
+        return (
+            <div className="flex flex-col gap-2 mb-3">
+                <div className="flex gap-2">
+                    {skills.slice(0, 2).map(renderIcon)}
+                </div>
+                <div className="flex gap-2 ml-6"> 
+                    {skills.slice(2, 4).map(renderIcon)}
+                </div>
+            </div>
+        );
+    }
+
+    if (count > 4) {
+        const row1 = skills.slice(0, 3);
+        const row2 = skills.slice(3, 6);
+        return (
+            <div className="flex flex-col gap-2 mb-3">
+                <div className="flex gap-2">
+                    {row1.map(renderIcon)}
+                </div>
+                <div className="flex gap-2 ml-6">
+                    {row2.map(renderIcon)}
+                </div>
+            </div>
+        );
+    }
+
+    return (
+        <div className="flex gap-2 justify-start">
+            {skills.map(renderIcon)}
+        </div>
+    );
+}
+
+function TagLayout({ skills }: { skills: { name: string }[] }) {
+    return (
+        <div className="flex flex-wrap gap-2 mb-3">
+            {skills.map((skill, idx) => (
+                <span 
+                    key={idx} 
+                    className="px-3 py-1.5 bg-[#1A1A1A] rounded-full text-[10px] md:text-xs text-gray-200 border border-white/5 hover:text-white transition-colors cursor-default whitespace-nowrap"
+                >
+                    {skill.name}
+                </span>
+            ))}
+        </div>
+    );
+}
+
+function SkillCard({ title, description, type, skills, className }: SkillCategory) {
+  const hasText = title || description;
+
+  return (
+    <div className={clsx(
+        "break-inside-avoid mb-4 group h-fit bg-[#111111] rounded-[1.5rem] border border-white/5 hover:border-white/10 transition-colors max-w-[300px]",
+        className || "w-full",
+        hasText ? "p-5" : "p-3"
+    )}>
+      
+      <div className="flex flex-col">
+        {type === "icons" ? <DynamicIconLayout skills={skills} /> : <TagLayout skills={skills} />}
+        
+        {hasText && (
+            <div className="mt-2">
+                {title && (
+                    <h3 className="text-sm font-bold text-gray-200 mb-1">
+                        {title}
+                    </h3>
+                )}
+                {description && (
+                    <p className="text-xs text-gray-500 leading-snug font-medium max-w-[220px]">
+                        {description}
+                    </p>
+                )}
+            </div>
+        )}
       </div>
+
     </div>
   );
 }
 
 export function Skills() {
   return (
-    <section id="skills" data-theme="dark" className="w-full bg-[#121212] py-24 px-6 md:px-12 lg:px-24">
-      <div className="max-w-7xl mx-auto">
-        
-        <h2 className="text-4xl md:text-5xl font-bold text-white mb-16 tracking-tight">
-          Technical Arsenal
-        </h2>
+    <section id="skills" data-theme="dark" className="w-full bg-[#050505] py-20 px-4">
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6">
-          {SKILL_DATA.map((category, index) => (
-            <BentoCard 
-              key={index}
-              title={category.title}
-              type={category.type}
-              skills={category.skills}
-              className={category.className}
-            />
-          ))}
-        </div>
+      <div className="w-full md:w-[67%] mx-auto columns-1 md:columns-2 lg:columns-3 gap-4 space-y-4">
+        
+        {SKILL_DATA.map((cat, i) => (
+            <SkillCard key={i} {...cat} />
+        ))}
 
       </div>
     </section>
